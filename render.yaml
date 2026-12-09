@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: wine-quality-intelligence-lab
+    runtime: docker
+    plan: free
+    autoDeployTrigger: commit
+    healthCheckPath: /_stcore/health
