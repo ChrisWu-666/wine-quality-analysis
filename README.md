@@ -63,3 +63,16 @@ This repository is a revised portfolio adaptation of a COMP5712M Programming for
 5. **Prediction sandbox** — enter measurements, compare model class-score estimates, and discuss calibration limitations.
 
 These additions extend the original portfolio implementation; original coursework results remain distinguishable from revised test metrics.
+
+## Publish the Streamlit site on Render
+
+This repository includes a `Dockerfile`, `render.yaml` and `.dockerignore`.
+After connecting GitHub to a Render account:
+
+1. Open the [Render Dashboard](https://dashboard.render.com/) and choose **New → Blueprint**.
+2. Select the GitHub repository `ChrisWu-666/wine-quality-analysis`.
+3. Confirm the Blueprint file is `render.yaml` and review the free-plan service.
+4. Approve deployment, then open the assigned `*.onrender.com` URL and confirm all six tabs.
+5. Check the **Events** and **Logs** pages if the build or health check fails.
+
+The application is a Streamlit service on `0.0.0.0` and Render's `PORT` variable, and the health check is `/_stcore/health`. The first request on a sleeping free service can take longer than subsequent requests. Do not claim deployment until the public URL is reachable.
